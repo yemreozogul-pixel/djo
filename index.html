@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marka Adı | Basit ve Şık Tek Sayfa</title>
+  <meta name="description" content="Ücretsiz, tek sayfa, duyarlı web sitesi şablonu." />
+  <style>
+    :root{
+      --bg: #0f172a;          /* arka plan (koyu lacivert) */
+      --panel: #111827;       /* kart arka planı */
+      --text: #e5e7eb;        /* metin */
+      --muted: #9ca3af;       /* ikincil metin */
+      --accent: #22c55e;      /* aksan (yeşil) */
+      --accent-2: #60a5fa;    /* ikinci aksan (mavi) */
+      --border: #1f2937;      /* çerçeve */
+      --maxw: 1100px;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+    .nav{position:sticky;top:0;backdrop-filter:saturate(160%) blur(8px);background:rgba(15,23,42,.7);border-bottom:1px solid var(--border);z-index:50}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow)}
+    .menu{display:flex;gap:16px;align-items:center}
+    .menu a{padding:10px 12px;border-radius:10px;color:var(--muted)}
+    .menu a:hover{background:var(--panel);color:var(--text)}
+    .cta{padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none;border-radius:12px;color:#0b1220;font-weight:700;box-shadow:var(--shadow)}
+    /* mobil menü */
+    .hamburger{display:none;border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--panel)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;padding-top:36px}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);padding:6px 10px;border-radius:999px;color:#a7f3d0;font-weight:600}
+    .h1{font-size:48px;line-height:1.05;margin:14px 0 8px}
+    .lead{color:var(--muted);font-size:18px}
+    .hero-actions{display:flex;gap:12px;margin-top:18px}
+    .ghost{padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text)}
+
+    /* SECTIONS */
+    section{padding:40px 0;border-top:1px solid var(--border)}
+    h2{font-size:28px;margin:0 0 12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+    .kpi{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+    .kpi b{font-size:28px;display:block}
+
+    /* SHOWCASE */
+    .showcase{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .showcase .big{grid-column:span 2}
+
+    /* PRICING (ücretsiz odaklı) */
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .price{padding:18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+    .price .tag{display:inline-block;margin-bottom:8px;padding:6px 10px;border-radius:999px;background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.35);color:#bfdbfe;font-weight:700}
+    .price .value{font-size:36px;font-weight:800;margin:6px 0}
+
+    /* CONTACT */
+    form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#0b1220;color:var(--text)}
+    label{font-size:14px;color:var(--muted)}
+    button{cursor:pointer}
+
+    /* FOOTER */
+    footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .showcase{grid-template-columns:1fr}
+      .pricing{grid-template-columns:1fr}
+      .menu{display:none}
+      .hamburger{display:block}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><div class="logo"></div> <span>Marka Adı</span></div>
+      <div class="menu">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#referans">Örnekler</a>
+        <a href="#fiyat">Fiyatlandırma</a>
+        <a href="#iletisim">İletişim</a>
+        <a class="cta" href="#iletisim">Hemen Başla</a>
+      </div>
+      <button class="hamburger" aria-label="Menüyü aç/kapat" onclick="document.querySelector('.menu').style.display = document.querySelector('.menu').style.display==='flex'?'none':'flex'">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="container hero">
+    <div>
+      <span class="badge">Ücretsiz Taslak • Kod bilmeden</span>
+      <h1 class="h1">Dakikalar içinde <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">şık bir site</span> hazırlayın</h1>
+      <p class="lead">Bu tek sayfalık şablon; portfolyo, küçük işletme ya da proje tanıtımı için idealdir. Metinleri değiştirin, renkleri özelleştirin, dosyayı yükleyin — hepsi bu.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#ozellikler">Özellikleri Gör</a>
+        <a class="ghost" href="#referans">Örnek Bölümler</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>100%</b> Ücretsiz</div>
+        <div class="kpi"><b>0</b> Kod bilgisi şartı</div>
+        <div class="kpi"><b>1</b> Dosya ile yayın</div>
+        <div class="kpi"><b>~10dk</b> Kurulum</div>
+      </div>
+    </div>
+    <div>
+      <img alt="Örnek kahraman görseli" src="data:image/svg+xml;utf8,\
+      <svg xmlns='http://www.w3.org/2000/svg' width='800' height='540'>\
+        <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%2322c55e'/><stop offset='1' stop-color='%2360a5fa'/></linearGradient></defs>\
+        <rect width='100%' height='100%' fill='%23111827'/>\
+        <circle cx='400' cy='270' r='220' fill='url(%23g)' opacity='0.8'/>\
+        <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI' font-size='32' fill='white'>Görsel Alanı</text>\
+      </svg>" />
+    </div>
+  </header>
+
+  <!-- FEATURES -->
+  <section id="ozellikler">
+    <div class="container">
+      <h2>Özellikler</h2>
+      <p class="muted">Kullanımı kolay, tek dosyalık bir şablon. Metinleri değiştirin, kaydedin, yayınlayın.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Hızlı Düzenleme</h3>
+          <p>Başlıklar, renkler ve görseller, dosya içindeki yorumlarda anlatıldığı şekilde kolayca değiştirilebilir.</p>
+        </div>
+        <div class="card">
+          <h3>Mobil Uyumlu</h3>
+          <p>Tüm cihazlarda düzgün görünür; ek bir ayara gerek yok.</p>
+        </div>
+        <div class="card">
+          <h3>Ücretsiz Yayın</h3>
+          <p>Netlify Drop, GitHub Pages veya Vercel gibi ücretsiz servislerle yayınlayın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE / ÖRNEKLER -->
+  <section id="referans">
+    <div class="container">
+      <h2>Örnek Bölümler</h2>
+      <div class="showcase">
+        <div class="card big">
+          <h3>Hakkımızda</h3>
+          <p class="muted">Kısa bir misyon metni yazın: Kime ne değer sunuyorsunuz? Neden sizi tercih etsinler? 3-4 cümle yeterli.</p>
+        </div>
+        <div class="card">
+          <h3>Hizmetler</h3>
+          <ul class="muted">
+            <li>• Danışmanlık</li>
+            <li>• Tasarım</li>
+            <li>• Ürün Geliştirme</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Yorum</h3>
+          <p class="muted">“Gerçekten hızlıca yayına aldık, harika görünüyor.” — Müşteri Adı</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING (örnek) -->
+  <section id="fiyat">
+    <div class="container">
+      <h2>Planlar</h2>
+      <p class="muted">Kendi projenize uyarlayın. İsterseniz bu bölümü kaldırabilirsiniz.</p>
+      <div class="pricing">
+        <div class="price">
+          <span class="tag">Başlangıç</span>
+          <div class="value">₺0</div>
+          <p class="muted">Tek sayfa, temel bölümler, e-posta ile iletişim.</p>
+          <button class="cta" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'});">Başla</button>
+        </div>
+        <div class="price" style="border-color:rgba(34,197,94,.5)">
+          <span class="tag">Önerilen</span>
+          <div class="value">₺0</div>
+          <p class="muted">Aynı şablon; dilediğiniz gibi genişletin. Ücretsiz barındırma servisleriyle uyumlu.</p>
+          <button class="cta" onclick="document.getElementById('iletisim').scrollIntoView({behavior:'smooth'});">Hemen Kullan</button>
+        </div>
+        <div class="price">
+          <span class="tag">Gelişmiş</span>
+          <div class="value">₺0</div>
+          <p class="muted">Blog, çoklu sayfa, formlar gibi özellikleri daha sonra ekleyebiliriz.</p>
+          <button class="ghost" onclick="alert('Bu kısım tamamen örnektir. Buton davranışlarını istediğiniz gibi değiştirebilirsiniz.')">Detay Sor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="iletisim">
+    <div class="container">
+      <h2>İletişim</h2>
+      <p class="muted">Form örnektir. Ücretsiz yayınlarda arka uç olmadan çalışmaz; butonu e-posta bağlantısı yapabiliriz.</p>
+      <div class="grid-3" style="grid-template-columns:1.2fr .8fr;">
+        <div class="card">
+          <form onsubmit="event.preventDefault(); alert('Bu form örnektir. E-posta bağlantısı olarak ayarlayalım.');">
+            <div>
+              <label>Ad Soyad</label>
+              <input required placeholder="Adınız" />
+            </div>
+            <div>
+              <label>E-posta</label>
+              <input type="email" required placeholder="ornek@eposta.com" />
+            </div>
+            <div>
+              <label>Mesajınız</label>
+              <textarea rows="4" placeholder="Kısaca yazın"></textarea>
+            </div>
+            <button class="cta" type="submit">Gönder</button>
+            <button class="ghost" type="button" onclick="location.href='mailto:hello@example.com?subject=Merhaba'">E‑posta ile</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Nasıl düzenlerim?</h3>
+          <ol class="muted">
+            <li>Bu dosyayı <b>index.html</b> olarak kaydedin.</li>
+            <li>Metinleri değiştirin: <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code> bölümleri.</li>
+            <li>Renkleri <code>:root</code> değişkenlerinden güncelleyin.</li>
+            <li>Görseller için base64/SVG alanlarını kendi görsellerinizle değiştirin.</li>
+          </ol>
+          <p class="muted">Yayınlamak için aşağıdaki adımları izleyin (aşağıda anlatım).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Marka Adı. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
